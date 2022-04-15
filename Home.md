@@ -1,6 +1,6 @@
 # 📖 Welcome to the HTML-Parser wiki!
 
-## Simple code example:
+## Simple code example
 
 ```TS
 import parser from 'html-parser'
