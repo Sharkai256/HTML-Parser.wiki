@@ -1,6 +1,6 @@
-# 📖 Welcome to the HTML-Parser wiki!
+# HTML-Parser Wiki
 
-## Documentation
+### Table of contents
 
 * [Parser](README.md)
 * [Serializer](README.md)
@@ -9,7 +9,9 @@
   * [Element](README.md)
   * [Attribute](README.md)
 
-## Simple code example
+## Parser
+
+Parser is a function that takes HTML string as an argument and returns all the nodes from it as their object versions.
 
 ```TS
 import parser from 'html-parser'
