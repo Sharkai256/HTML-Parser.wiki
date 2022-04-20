@@ -58,11 +58,11 @@ Example above reads some *index.html* and puts it's contents into parser. The ou
 
 `Node` is the most basic piece of hypertext markup. All the elements that start with '&lt;' and end with '&gt;' extend `Node`. Also every block of text is an object that extends `Node`. Saying that, literally every letter you see in a HTML file is part of some node.
 
-## `new Node(type, name[, children[, value]])`
+## `new Node(type, name[, childNodes[, value]])`
 
 * `type` [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) Node type. Sets `nodeType` property.
 * `name` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Node name. Sets `nodeName` property.
-* `children` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct node's children. **Default: `[]`**
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct node's children. **Default: `[]`**
 * `value` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Node value. Sets `nodeValue` property. **Default: `null`**
 
 As this class was not designed to be constructed directly, all this properties are normally being automatically set in the constructor of extending class.
@@ -153,3 +153,21 @@ Removes node from DOM tree. Sets it's `parentNode` to `null`.
 * Returns: [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
 
 Serializes node and returns it as HTML-encoded string. Exact opposite to `parse()` function. [More about serialization](#serializer).
+
+# Class: `parser.Element`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+`Element` represents all standard HTML tags (e.g., <div>, <span>). It has `nodeType` set to `Node.ELEMENT_NODE`, which is `1`. `nodeName` returns tag name in upper case (e.g., DIV, SPAN) and cannot be changed after initialization. `nodeValue` is always `null`.
+
+## `new Element(name[, childNodes[, ...attributes]])`
+
+* `name` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Tag name.
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct element's children. **Default: `[]`**
+* `attributes` [&lt;parser.Attribute&gt;](#🧪) Attributes to be applied to element.
+
+## `attributes`
+
+* [&lt;parser.AttributeMap&gt;](#🧪)
+
+Attributes of element. Will be serialized somewhat like `<tag attr1="Some value here">`.
