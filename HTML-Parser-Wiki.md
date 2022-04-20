@@ -1,8 +1,6 @@
-# HTML-Parser Wiki
-
 🧪 - means that feature is yet to be implemented.
 
-### Table of contents
+## Table of contents
 
 * [Parser](#parser)  
   * [`parser(html)`](#parserhtml)
@@ -31,13 +29,13 @@
 * [Class: `parser.AttributeMap`](#🧪) 🧪
 * [Serializer](#🧪) 🧪
 
-## Parser
+# Parser
 
 Parser is a function that takes HTML string as an argument and returns all the nodes from it as their **D**ocument **O**bject **M**odel (**DOM**).
 
 To use parser one must `import it from 'html-ps'`.
 
-### `parser(html)`
+## `parser(html)`
 
 * `html` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) HTML file contents.
 * Returns: [&lt;parser.DOM&gt;](#🧪)
@@ -56,11 +54,11 @@ console.log(dom.toString())
 
 Example above reads some *index.html* and puts it's contents into parser. The output object is a [`node.DOM`](#🧪). Using DOM's property [`title`](#🧪), we change value of <title> tag. Last line prints [`serialized`](#🧪) DOM to console.
 
-## Class: `parser.Node`
+# Class: `parser.Node`
 
 `Node` is the most basic piece of hypertext markup. All the elements that start with '&lt;' and end with '&gt;' extend `Node`. Also every block of text is an object that extends `Node`. Saying that, literally every letter you see in a HTML file is part of some node.
 
-### `new Node(type, name[, children[, value]])`
+## `new Node(type, name[, children[, value]])`
 
 * `type` [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) Node type. Sets `nodeType` property.
 * `name` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Node name. Sets `nodeName` property.
@@ -69,7 +67,7 @@ Example above reads some *index.html* and puts it's contents into parser. The ou
 
 As this class was not designed to be constructed directly, all this properties are normally being automatically set in the constructor of extending class.
 
-### `node.nodeType` *(readonly)*
+## `node.nodeType` *(readonly)*
 
 * [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type)
 
@@ -88,19 +86,19 @@ Possible values are:
 | `DOCUMENT_NODE`              | `9`       |
 | `DOCUMENT_TYPE_NODE`         | `10`      |
 
-### `node.nodeName` *(readonly)*
+## `node.nodeName` *(readonly)*
 
 * [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
 
 Node's name is a data property which meaning is defined by it's `nodeType`. More about it's meaning in extending classes' sections.
 
-### `node.nodeValue` *(readonly)*
+## `node.nodeValue` *(readonly)*
 
 * [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
 
 Value is a second node's data property. For some node types it can be `null`. See further sections.
 
-### `node.childNodes` *(readonly)*
+## `node.childNodes` *(readonly)*
 
 * [&lt;parser.Node[]&gt;](#class-parsernode)
 
@@ -108,25 +106,25 @@ Array of direct node's children (including elements, text and comments). Can be 
 
 Every child's `parentNode` and `parentElement` are pointing to current node.
 
-### `node.textContent`
+## `node.textContent`
 
 * [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
 
 Returns contents of all child [`Text`](#🧪) nodes (including children of children of...) or `null` for nodes that cannot have children or text value. When assigning, replaces `childNodes` with `Text` node containing assigned string.
 
-### `node.parentNode` *(readonly)*
+## `node.parentNode` *(readonly)*
 
 * [&lt;parser.Node&gt;](#class-parsernode)
 
 Points to node's parent in DOM tree.
 
-### `node.parentElement` *(readonly)*
+## `node.parentElement` *(readonly)*
 
 * [&lt;parser.Element&gt;](#class-parserelement)
 
 Same as `parentNode` but works only if parent is of [`parser.Element`](#class-parserelement) type. If node has no parent of it's parent isn't an [`parser.Element`](#class-parserelement) it returns `null`.
 
-### `node.[Symbol.toPrimitive]` *(readonly)*
+## `node.[Symbol.toPrimitive]` *(readonly)*
 
 * [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) | [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type)
 
@@ -140,17 +138,17 @@ console.log(+div) // 1 (Node.ELEMENT_NODE)
 console.log(`${div}`) // <div>Ohayo Sekai!</div>
 ```
 
-### `node.appendChild(node)`
+## `node.appendChild(node)`
 
 * `node` [&lt;parser.Node&gt;](#class-parsernode) Node to append.
 
 Adds the specified `node` argument as the last child to the current node. The node will be detached from its current position and attached at the new position.
 
-### `node.remove()`
+## `node.remove()`
 
 Removes node from DOM tree. Sets it's `parentNode` to `null`.
 
-### `node.toString()`
+## `node.toString()`
 
 * Returns: [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
 
