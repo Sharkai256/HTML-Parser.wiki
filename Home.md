@@ -31,8 +31,10 @@
   * [`singleTag.endClosed`](#singletagendclosed-read-only)
 * [Class: `parser.Text`](#class-parsertext)
   * [`new Text(text)`](#new-texttext)
-* [Class: `parser.CDATA`](#class-parsercdata) 🧪
-* [Class: `parser.ProcessingInstruction`](#class-parserprocessinginstruction) 🧪
+* [Class: `parser.CDATA`](#class-parsercdata)
+  * [`new CDATA(data)`](#new-cdatadata)
+* [Class: `parser.ProcessingInstruction`](#class-parserprocessinginstruction)
+  * [`new ProcessingInstruction(name, instruction)`](#new-processinginstructionname-instruction)
 * [Class: `parser.Comment`](#class-parsercomment)
   * [`new Comment([text])`](#new-commenttext)
 * [Class: `parser.DOM`](#class-parserdom)
@@ -225,17 +227,42 @@ This class is similar to [`parser.Element`](#class-parserelement) but when seria
 
 If `true`, tag will be serialized with '/' at the end. Example: `<tag attr="value"/>`.
 
-# Class: `parser.DOM`
+# Class: `parser.Text`
 
-* Extends: [&lt;parser.Element&gt;](#class-parserelement)
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
 
-Document's root. Has no parent and cannot be appended to other node.
+Represents text node. This node has no decoration and will be serialized as simple text.
 
-It's `nodeName` returns `'#document'` and `nodeType` - `Node.DOCUMENT_NODE`, which is `9`.
+It's `nodeName` returns `'#text'` and `nodeType` - `Node.TEXT_NODE`, which is `3`.
 
-### `new DOM([childNodes])`
+### `new Text(text)`
 
-* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct DOM's children. **Default: `[]`**.
+* `text` [&lt;string&gt;]
+
+# Class: `parser.CDATA`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+Special system node. More about it [here](https://developer.mozilla.org/en-US/docs/Web/API/CDATASection). Serializes somewhat like `<![CDATA[Some text here]]>`.
+
+It's `nodeName` returns cdata text and `nodeType` is `Node.CDATA_SECTION_NODE`, which is `4`.
+
+### `new CDATA(data)`
+
+* `data` [&lt;string&gt;]
+
+# Class: `parser.ProcessingInstruction`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+Another special system node. More about it [here](https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction). Serializes somewhat like `<?php echo 'Ohayo Sekai!'; ?>`.
+
+It's `nodeName` returns instruction name (e.g., php) and `nodeType` is `Node.PROCESSING_INSTRUCTION_NODE`, which is `7`.
+
+### `new ProcessingInstruction(name, instruction)`
+
+* `name` [&lt;string&gt;] Instruction name. **Example: `'php'`**.
+* `instruction` [&lt;string&gt;] Instruction itself. **Example: `"echo 'Ohayo Sekai!';"`**.
 
 # Class: `parser.Comment`
 
@@ -249,6 +276,18 @@ It's `nodeName` returns `'#comment'` and `nodeType` - `Node.COMMENT_NODE`, which
 
 * `text` [&lt;string&gt;] Text of comment. **Default: `''`**.
 
+# Class: `parser.DOM`
+
+* Extends: [&lt;parser.Element&gt;](#class-parserelement)
+
+Document's root. Has no parent and cannot be appended to other node.
+
+It's `nodeName` returns `'#document'` and `nodeType` - `Node.DOCUMENT_NODE`, which is `9`.
+
+### `new DOM([childNodes])`
+
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct DOM's children. **Default: `[]`**.
+
 # Class: `parser.DocumentType`
 
 * Extends: [&lt;parser.Node&gt;](#class-parsernode)
@@ -260,18 +299,6 @@ It's `nodeName` returns defined type (e.g., html) and `nodeType` - `Node.DOCUMEN
 ### `new DocumentType([type])`
 
 * `type` [&lt;string&gt;] Document type. **Default: `'html'`**.
-
-# Class: `parser.Text`
-
-* Extends: [&lt;parser.Node&gt;](#class-parsernode)
-
-Represents text node. This node has no decoration and will be serialized as simple text.
-
-It's `nodeName` returns `'#text'` and `nodeType` - `Node.TEXT_NODE`, which is `3`.
-
-### `new Text(text)`
-
-* `text` [&lt;string&gt;]
 
 # Class: `parser.Attribute`
 
