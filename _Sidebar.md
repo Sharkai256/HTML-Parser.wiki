@@ -9,6 +9,6 @@
 * [Class: `Comment`](#class-parsercomment)
 * [Class: `DOM`](#class-parserdom)
 * [Class: `DocumentType`](#class-parserdocumenttype)
-* [Class: `Attribute`](#class-parserattribute) 🧪
-* [Class: `AttributeMap`](#class-parserattributemap) 🧪
-* [Serializer](#serializer) 🧪
+* [Class: `Attribute`](#class-parserattribute)
+* [Class: `AttributeMap`](#class-parserattributemap)
+* [Serializer](#serializer)
