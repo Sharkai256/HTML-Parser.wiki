@@ -9,14 +9,14 @@
   * [`parser(html)`](#parserhtml)
 * [Class: `parser.Node`](#class-parsernode)
   * [`new Node(type, name[, children[, value]])`](#new-nodetype-name-children-value)
-  * [`node.nodeType`](#nodenodetype-readonly)
-  * [`node.nodeName`](#nodenodename-readonly)
-  * [`node.nodeValue`](#nodenodevalue-readonly)
-  * [`node.childNodes`](#nodechildnodes-readonly)
+  * [`node.nodeType`](#nodenodetype-read-only)
+  * [`node.nodeName`](#nodenodename-read-only)
+  * [`node.nodeValue`](#nodenodevalue-read-only)
+  * [`node.childNodes`](#nodechildnodes-read-only)
   * [`node.textContent`](#nodetextcontent)
-  * [`node.parentNode`](#nodeparentnode-readonly)
-  * [`node.parentElement`](#nodeparentelement-readonly)
-  * [`node.[Symbol.toPrimitive]`](#nodesymboltoprimitive-readonly)
+  * [`node.parentNode`](#nodeparentnode-read-only)
+  * [`node.parentElement`](#nodeparentelement-read-only)
+  * [`node.[Symbol.toPrimitive]`](#nodesymboltoprimitive-read-only)
   * [`node.appendChild(node)`](#nodeappendchildnode)
   * [`node.remove()`](#noderemove)
   * [`node.toString()`](#nodetostring)
@@ -195,13 +195,13 @@ Attributes of the element. Will be serialized somewhat like `<tag attr1="Some va
 
 * [&lt;parser.Element[]&gt;](#class-parserelement)
 
-Array of direct node's children. Similar to [`node.childNodes`](#nodechildnodes-readonly) but returns only elements.
+Array of direct node's children. Similar to [`node.childNodes`](#nodechildnodes-read-only) but returns only elements.
 
 ### `element.tagName` <kbd>Read only</kbd>
 
 * [&lt;string&gt;]
 
-Alias for [`node.nodeName`](#nodenodename-readonly). Returns element's tag name in upper case (e.g., DIV, SPAN).
+Alias for [`node.nodeName`](#nodenodename-read-only). Returns element's tag name in upper case (e.g., DIV, SPAN).
 
 ### `element.innerText`
 
