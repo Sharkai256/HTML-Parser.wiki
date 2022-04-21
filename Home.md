@@ -21,14 +21,26 @@
   * [`node.remove()`](#noderemove)
   * [`node.toString()`](#nodetostring)
 * [Class: `parser.Element`](#class-parserelement)
+  * [`new Element(name[, childNodes[, ...attributes]])`](#new-elementname-childnodes-attributes)
+  * [`element.attributes`](#elementattributes)
+  * [`element.children`](#elementchildren-read-only)
+  * [`element.tagName`](#elementtagname-read-only)
+  * [`element.innerText`](#elementinnertext)
 * [Class: `parser.SingleTag`](#class-parsersingletag)
+  * [`new SingleTag(name[, endClosed[, ...attributes]])`](#new-singletagname-endclosed-attributes)
+  * [`singleTag.endClosed`](#singletagendclosed-read-only)
 * [Class: `parser.Text`](#class-parsertext)
+  * [`new Text(text)`](#new-texttext)
 * [Class: `parser.CDATA`](#class-parsercdata) 🧪
 * [Class: `parser.ProcessingInstruction`](#class-parserprocessinginstruction) 🧪
 * [Class: `parser.Comment`](#class-parsercomment)
+  * [`new Comment([text])`](#new-commenttext)
 * [Class: `parser.DOM`](#class-parserdom)
+  * [`new DOM([childNodes])`](#new-domchildnodes)
 * [Class: `parser.DocumentType`](#class-parserdocumenttype)
+  * [`new DocumentType([type])`](#new-documenttypetype)
 * [Class: `parser.Attribute`](#class-parserattribute) 🧪
+  * [`new Attribute(name, value)`](#new-attributename-value)
 * [Class: `parser.AttributeMap`](#class-parserattributemap) 🧪
 * [Serializer](#serializer) 🧪
 
