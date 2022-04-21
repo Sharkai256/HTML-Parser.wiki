@@ -1,3 +1,6 @@
+[&lt;string&gt;]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type
+[&lt;number&gt;]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type
+[&lt;boolean&gt;]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#boolean_type
 🧪 - means that feature is yet to be implemented.
 
 ## Table of contents
@@ -17,17 +20,17 @@
   * [`node.appendChild(node)`](#nodeappendchildnode)
   * [`node.remove()`](#noderemove)
   * [`node.toString()`](#nodetostring)
-* [Class: `parser.Element`](#🧪) 🧪
-* [Class: `parser.SingleTag`](#🧪) 🧪
-* [Class: `parser.Text`](#🧪) 🧪
-* [Class: `parser.CDATA`](#🧪) 🧪
-* [Class: `parser.ProcessingInstruction`](#🧪) 🧪
-* [Class: `parser.Comment`](#🧪) 🧪
-* [Class: `parser.DOM`](#🧪) 🧪
-* [Class: `parser.DocumentType`](#🧪) 🧪
-* [Class: `parser.Attribute`](#🧪) 🧪
-* [Class: `parser.AttributeMap`](#🧪) 🧪
-* [Serializer](#🧪) 🧪
+* [Class: `parser.Element`](#class-parserelement)
+* [Class: `parser.SingleTag`](#class-parsersingletag)
+* [Class: `parser.Text`](#class-parsertext)
+* [Class: `parser.CDATA`](#class-parsercdata) 🧪
+* [Class: `parser.ProcessingInstruction`](#class-parserprocessinginstruction) 🧪
+* [Class: `parser.Comment`](#class-parsercomment)
+* [Class: `parser.DOM`](#class-parserdom)
+* [Class: `parser.DocumentType`](#class-parserdocumenttype)
+* [Class: `parser.Attribute`](#class-parserattribute) 🧪
+* [Class: `parser.AttributeMap`](#class-parserattributemap) 🧪
+* [Serializer](#serializer) 🧪
 
 # Parser
 
@@ -35,10 +38,10 @@ Parser is a function that takes HTML string as an argument and returns all the n
 
 To use parser one must `import it from 'html-ps'`.
 
-## `parser(html)`
+### `parser(html)`
 
-* `html` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) HTML file contents.
-* Returns: [&lt;parser.DOM&gt;](#🧪)
+* `html` [&lt;string&gt;] HTML file contents.
+* Returns: [&lt;parser.DOM&gt;](#class-parserdom).
 
 ```TS
 import parser from 'html-parser'
@@ -52,24 +55,24 @@ dom.title = 'Some New Title'
 console.log(dom.toString())
 ```
 
-Example above reads some *index.html* and puts it's contents into parser. The output object is a [`node.DOM`](#🧪). Using DOM's property [`title`](#🧪), we change value of <title> tag. Last line prints [`serialized`](#🧪) DOM to console.
+Example above reads some *index.html* and puts it's contents into parser. The output object is a [`parser.DOM`](#class-parserdom). Using DOM's property [`title`](#🧪), we change value of <title> tag. Last line prints [`serialized`](#serializer) DOM to console.
 
 # Class: `parser.Node`
 
 `Node` is the most basic piece of hypertext markup. All the elements that start with '&lt;' and end with '&gt;' extend `Node`. Also every block of text is an object that extends `Node`. Saying that, literally every letter you see in a HTML file is part of some node.
 
-## `new Node(type, name[, childNodes[, value]])`
+### `new Node(type, name[, childNodes[, value]])`
 
-* `type` [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) Node type. Sets `nodeType` property.
-* `name` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Node name. Sets `nodeName` property.
-* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct node's children. **Default: `[]`**
-* `value` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Node value. Sets `nodeValue` property. **Default: `null`**
+* `type` [&lt;number&gt;] Node type. Sets `nodeType` property.
+* `name` [&lt;string&gt;] Node name. Sets `nodeName` property.
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct node's children. **Default: `[]`**.
+* `value` [&lt;string&gt;] Node value. Sets `nodeValue` property. **Default: `null`**.
 
 As this class was not designed to be constructed directly, all this properties are normally being automatically set in the constructor of extending class.
 
-## `node.nodeType` *(readonly)*
+### `node.nodeType` <kbd>Read only</kbd>
 
-* [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type)
+* [&lt;number&gt;]
 
 Returns `number` representing the type of the node (e.g., `node.ELEMENT_NODE`, `node.TEXT_NODE`).
 
@@ -86,47 +89,47 @@ Possible values are:
 | `DOCUMENT_NODE`              | `9`       |
 | `DOCUMENT_TYPE_NODE`         | `10`      |
 
-## `node.nodeName` *(readonly)*
+### `node.nodeName` <kbd>Read only</kbd>
 
-* [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
+* [&lt;string&gt;]
 
 Node's name is a data property which meaning is defined by it's `nodeType`. More about it's meaning in extending classes' sections.
 
-## `node.nodeValue` *(readonly)*
+### `node.nodeValue` <kbd>Read only</kbd>
 
-* [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
+* [&lt;string&gt;]
 
 Value is a second node's data property. For some node types it can be `null`. See further sections.
 
-## `node.childNodes` *(readonly)*
+### `node.childNodes` <kbd>Read only</kbd>
 
 * [&lt;parser.Node[]&gt;](#class-parsernode)
 
-Array of direct node's children (including elements, text and comments). Can be updated using [`node.appendChild()`](#nodeappendchildnode) or [`node.remove()`](#noderemove).
+Array of direct node's child nodes (including elements, text and comments). Can be updated using [`node.appendChild()`](#nodeappendchildnode) or [`node.remove()`](#noderemove).
 
 Every child's `parentNode` and `parentElement` are pointing to current node.
 
-## `node.textContent`
+### `node.textContent`
 
-* [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
+* [&lt;string&gt;]
 
-Returns contents of all child [`Text`](#🧪) nodes (including children of children of...) or `null` for nodes that cannot have children or text value. When assigning, replaces `childNodes` with `Text` node containing assigned string.
+Returns contents of all child [`Text`](#class-parsertext) nodes (including children of children of...) or `null` for nodes that cannot have children or text value. When assigning, replaces `childNodes` with `Text` node containing assigned string.
 
-## `node.parentNode` *(readonly)*
+### `node.parentNode` <kbd>Read only</kbd>
 
 * [&lt;parser.Node&gt;](#class-parsernode)
 
 Points to node's parent in DOM tree.
 
-## `node.parentElement` *(readonly)*
+### `node.parentElement` <kbd>Read only</kbd>
 
 * [&lt;parser.Element&gt;](#class-parserelement)
 
 Same as `parentNode` but works only if parent is of [`parser.Element`](#class-parserelement) type. If node has no parent of it's parent isn't an [`parser.Element`](#class-parserelement) it returns `null`.
 
-## `node.[Symbol.toPrimitive]` *(readonly)*
+### `node.[Symbol.toPrimitive]` <kbd>Read only</kbd>
 
-* [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) | [&lt;number&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type)
+* [&lt;string&gt;] | [&lt;number&gt;]
 
 When casting `Node` object to primitive type, for number will return `nodeType`. For any other type it will return serialized node (similar to calling `toString()`).
 
@@ -138,19 +141,19 @@ console.log(+div) // 1 (Node.ELEMENT_NODE)
 console.log(`${div}`) // <div>Ohayo Sekai!</div>
 ```
 
-## `node.appendChild(node)`
+### `node.appendChild(node)`
 
 * `node` [&lt;parser.Node&gt;](#class-parsernode) Node to append.
 
 Adds the specified `node` argument as the last child to the current node. The node will be detached from its current position and attached at the new position.
 
-## `node.remove()`
+### `node.remove()`
 
 Removes node from DOM tree. Sets it's `parentNode` to `null`.
 
-## `node.toString()`
+### `node.toString()`
 
-* Returns: [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type)
+* Returns: [&lt;string&gt;]
 
 Serializes node and returns it as HTML-encoded string. Exact opposite to `parse()` function. [More about serialization](#serializer).
 
@@ -158,16 +161,115 @@ Serializes node and returns it as HTML-encoded string. Exact opposite to `parse(
 
 * Extends: [&lt;parser.Node&gt;](#class-parsernode)
 
-`Element` represents all standard HTML tags (e.g., <div>, <span>). It has `nodeType` set to `Node.ELEMENT_NODE`, which is `1`. `nodeName` returns tag name in upper case (e.g., DIV, SPAN) and cannot be changed after initialization. `nodeValue` is always `null`.
+`Element` represents all standard HTML tags (e.g., <div>, <span>).
 
-## `new Element(name[, childNodes[, ...attributes]])`
+It has `nodeType` set to `Node.ELEMENT_NODE`, which is `1`. `nodeName` returns tag name in upper case (e.g., DIV, SPAN) and cannot be changed after initialization. `nodeValue` is always `null`.
 
-* `name` [&lt;string&gt;](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type) Tag name.
-* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct element's children. **Default: `[]`**
-* `attributes` [&lt;parser.Attribute&gt;](#🧪) Attributes to be applied to element.
+### `new Element(name[, childNodes[, ...attributes]])`
 
-## `attributes`
+* `name` [&lt;string&gt;] Tag name.
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct element's children. **Default: `[]`**.
+* `attributes` [&lt;parser.Attribute&gt;](#class-parserattribute) Attributes to be applied to element.
 
-* [&lt;parser.AttributeMap&gt;](#🧪)
+### `element.attributes`
 
-Attributes of element. Will be serialized somewhat like `<tag attr1="Some value here">`.
+* [&lt;parser.AttributeMap&gt;](#class-parserattributemap)
+
+Attributes of the element. Will be serialized somewhat like `<tag attr1="Some value here">`.
+
+### `element.children` <kbd>Read only</kbd>
+
+* [&lt;parser.Element[]&gt;](#class-parserelement)
+
+Array of direct node's children. Similar to [`node.childNodes`](#nodechildnodes-readonly) but returns only elements.
+
+### `element.tagName` <kbd>Read only</kbd>
+
+* [&lt;string&gt;]
+
+Alias for [`node.nodeName`](#nodenodename-readonly). Returns element's tag name in upper case (e.g., DIV, SPAN).
+
+### `element.innerText`
+
+* [&lt;string&gt;]
+
+Alias for [`node.textContent`](#nodetextcontent).
+
+# Class: `parser.SingleTag`
+
+* Extends: [&lt;parser.Element&gt;](#class-parserelement)
+
+This class is similar to [`parser.Element`](#class-parserelement) but when serializing will not print closing tag. Has two variants of serialization: `<tag>` and `<tag/>`. It also cannot have child nodes.
+
+### `new SingleTag(name[, endClosed[, ...attributes]])`
+
+* `name` [&lt;string&gt;] Tag name.
+* `endClosed` [&lt;boolean&gt;] Defines is there '/' at the end of the tag. **Default: `false`**.
+* `attributes` [&lt;parser.Attribute&gt;](#class-parserattribute) Attributes to be applied to element.
+
+### `singleTag.endClosed` <kbd>Read only</kbd>
+
+* [&lt;boolean&gt;]
+
+If `true`, tag will be serialized with '/' at the end. Example: `<tag attr="value"/>`.
+
+# Class: `parser.DOM`
+
+* Extends: [&lt;parser.Element&gt;](#class-parserelement)
+
+Document's root. Has no parent and cannot be appended to other node.
+
+It's `nodeName` returns `'#document'` and `nodeType` - `Node.DOCUMENT_NODE`, which is `9`.
+
+### `new DOM([childNodes])`
+
+* `childNodes` [&lt;parser.Node[]&gt;](#class-parsernode) Array of direct DOM's children. **Default: `[]`**.
+
+# Class: `parser.Comment`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+Represents comment node. Will be serialized somewhat like `<!--My comment here-->`.
+
+It's `nodeName` returns `'#comment'` and `nodeType` - `Node.COMMENT_NODE`, which is `8`.
+
+### `new Comment([text])`
+
+* `text` [&lt;string&gt;] Text of comment. **Default: `''`**.
+
+# Class: `parser.DocumentType`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+Represents doctype node. Will be serialized somewhat like `<!DOCTYPE html>`.
+
+It's `nodeName` returns defined type (e.g., html) and `nodeType` - `Node.DOCUMENT_TYPE_NODE`, which is `10`.
+
+### `new DocumentType([type])`
+
+* `type` [&lt;string&gt;] Document type. **Default: `'html'`**.
+
+# Class: `parser.Text`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+Represents text node. This node has no decoration and will be serialized as simple text.
+
+It's `nodeName` returns `'#text'` and `nodeType` - `Node.TEXT_NODE`, which is `3`.
+
+### `new Text(text)`
+
+* `text` [&lt;string&gt;]
+
+# Class: `parser.Attribute`
+
+* Extends: [&lt;parser.Node&gt;](#class-parsernode)
+
+`Attribute` is not a normal node and cannot be appended to the DOM tree. It contains data as key-value pair in `nodeName` and `nodeValue`. When serialized will look like `name="value"`.
+
+`nodeType` is `Node.ATTRIBUTE_NODE`, which is `2`.
+
+### `new Attribute(name, value)`
+
+* `name` [&lt;string&gt;] Attribute key.
+* `value` [&lt;string&gt;] Attribute value.
